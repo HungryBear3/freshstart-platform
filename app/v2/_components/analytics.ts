@@ -25,32 +25,21 @@ export type AnalyticsEvent =
 
 const STORAGE_KEY = "fs-v2-analytics-trace";
 
-function toGaEvent(event: AnalyticsEvent): [string, Record<string, string | number | undefined>] {
-  switch (event.name) {
-    case "page_view":
-      return ["page_view", { page_path: `/v2${event.page === "pricing" ? "/pricing" : ""}`, page_section: event.page, variant: event.variant }];
-    case "cta_click":
-      return ["select_content", { content_type: "cta", page_section: event.page, location: event.location, item_name: event.label, tier: event.tier }];
-    case "tier_select":
-      return ["select_item", { item_list_name: "v2_pricing_tiers", item_name: event.tier, page_section: event.page }];
-    case "addon_add_click":
-      return ["add_to_cart", { item_name: event.addon, price: event.price, page_section: event.page }];
-    case "orientation_cta_click":
-      return ["generate_lead", { lead_type: "orientation_call", page_section: event.page }];
-    case "email_capture_submit":
-      return ["generate_lead", { lead_type: "checklist", page_section: event.page }];
-    case "mobile_sticky_cta_click":
-      return ["select_content", { content_type: "cta", location: "mobile_sticky", page_section: event.page, tier: event.tier }];
-    case "faq_expand":
-      return ["select_content", { content_type: "faq", page_section: event.page, item_name: event.question, index: event.index }];
-    case "cost_band_view":
-      return ["view_item_list", { item_list_name: "cost_bands", page_section: event.page }];
-  }
-}
-
+// Use only fixed tokens accepted by the site-wide privacy filter.
 function dispatchToGoogle(event: AnalyticsEvent) {
-  if (typeof window === "undefined") return;
-  const [eventName, params] = toGaEvent(event);
+  if (event.name === "page_view") return; // site-wide tracker owns this
+  const names = {
+    cta_click: "select_content", tier_select: "select_item", addon_add_click: "add_to_cart",
+    orientation_cta_click: "generate_lead", email_capture_submit: "generate_lead",
+    mobile_sticky_cta_click: "select_content", faq_expand: "select_content", cost_band_view: "view_item_list",
+  } as const;
+  let content: string = event.name;
+  if (event.name === "cta_click") {
+    const spot = ["header", "hero", "tier_card"].includes(event.location) ? event.location : "other";
+    content = event.label === "See how it works" ? "how_it_works" : "cta_" + spot;
+  }
+  const eventName = names[event.name];
+  const params = { page_slug: event.page, content_name: content };
   trackGA4Event(eventName, params);
 }
 
