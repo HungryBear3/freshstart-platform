@@ -6,19 +6,19 @@ import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE } from "@/lib/seo-metadata";
 export const metadata: Metadata = {
   title: "Grounds for divorce in Illinois",
   description:
-    "A general explanation of irreconcilable differences and Illinois's rebuttable presumption after six months of living separate and apart.",
+    "A general explanation of irreconcilable differences and Illinois's irrebuttable presumption after six months of living separate and apart.",
   alternates: { canonical: "/grounds-for-divorce" },
   openGraph: {
     title: "Grounds for divorce in Illinois",
     description:
-      "A general explanation of irreconcilable differences and the rebuttable presumption concerning living separate and apart.",
+      "A general explanation of irreconcilable differences and the irrebuttable presumption concerning living separate and apart.",
     url: "/grounds-for-divorce",
     images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     title: "Grounds for divorce in Illinois",
     description:
-      "Irreconcilable differences and the rebuttable presumption concerning living separate and apart.",
+      "Irreconcilable differences and the irrebuttable presumption concerning living separate and apart.",
     images: [DEFAULT_TWITTER_IMAGE],
   },
 };
@@ -50,9 +50,9 @@ export default function GroundsForDivorcePage() {
       <h2>What the six-month language does</h2>
       <p>
         If spouses have lived separate and apart continuously for at least six
-        months immediately before entry of judgment, Illinois law provides a
-        <strong> rebuttable presumption</strong> that the irreconcilable-
-        differences requirement has been met. This is not a universal
+        months immediately before entry of judgment, Illinois law provides an
+        <strong> irrebuttable presumption</strong> that the requirement of
+        irreconcilable differences has been met (750 ILCS 5/401(a-5)). This is not a universal
         pre-filing separation or waiting period.
       </p>
       <p>
