@@ -103,6 +103,8 @@ describe("public offer and legal-information boundaries", () => {
     const page = read("app/grounds-for-divorce/page.tsx");
     expect(page).not.toMatch(/have lived [\s\S]*separate and apart[\s\S]*for at least 6\s*months/i);
     expect(page).not.toMatch(/6-month separation period is waived/i);
-    expect(page).toMatch(/rebuttable presumption/i);
+    expect(page).not.toMatch(/\brebuttable presumption/i);
+    expect(page.match(/\birrebuttable presumption/gi)).toHaveLength(4);
+    expect(page).toContain("750 ILCS 5/401(a-5)");
   });
 });
